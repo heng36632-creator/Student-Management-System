@@ -1,0 +1,186 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exams - Student Management System</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-layout" id="examsPage">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">S</div>
+          <div class="brand-name">Student MS<span>Management System</span></div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Main</div>
+          <a class="nav-link" data-page="dashboard" href="../dashboard.html"><span class="nav-icon">&#9632;</span><span>Dashboard</span></a>
+          <a class="nav-link" data-page="students" href="../students/list.html"><span class="nav-icon">&#9679;</span><span>Students</span></a>
+          <a class="nav-link" data-page="teachers" href="../teacher/teacher.html"><span class="nav-icon">&#9670;</span><span>Teachers</span></a>
+          <a class="nav-link" data-page="classes" href="../class/class.html"><span class="nav-icon">&#9633;</span><span>Classes</span></a>
+          <div class="nav-section-label">Records</div>
+          <a class="nav-link" data-page="attendance" href="../attendance/attendance.html"><span class="nav-icon">&#10003;</span><span>Attendance</span></a>
+          <a class="nav-link" data-page="exams" href="exam.html"><span class="nav-icon">&#9998;</span><span>Exams</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="avatar" id="currentUserAvatar">A</div>
+            <div class="user-info">
+              <div class="user-name" id="currentUserName">Admin User</div>
+              <div class="user-role" id="currentUserRole">Administrator</div>
+            </div>
+          </div>
+          <button class="logout-link" id="logoutBtn" type="button"><span class="nav-icon">&#10140;</span><span>Log out</span></button>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open menu">&#9776;</button>
+            <div>
+              <h1 class="page-title">Exams</h1>
+              <p class="page-breadcrumb">Create exams and record student scores</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-primary" id="addExamBtn" type="button">+ Add Exam</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div class="card mb-24">
+            <div class="card-header">
+              <div>
+                <h2>All Exams</h2>
+                <p class="muted" style="font-size:0.85rem; margin-top:4px;"><span id="examCount">0</span> exams total</p>
+              </div>
+              <div class="filters-bar">
+                <select id="examClassFilter">
+                  <option value="">All Classes</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Exam</th>
+                    <th>Subject</th>
+                    <th>Class</th>
+                    <th>Date</th>
+                    <th>Records</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="examsTableBody"></tbody>
+              </table>
+              <div class="empty-state" id="examsEmpty" style="display:none;">
+                <div class="empty-icon">&#9998;</div>
+                <strong>No exams found</strong>
+                <p>Create an exam to start recording scores.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="examScoresCard" style="display:none;">
+            <div class="card-header">
+              <div>
+                <h2 id="examScoresTitle">Exam Scores</h2>
+                <p class="muted" style="font-size:0.85rem; margin-top:4px;" id="examScoresSubtitle">Enter scores for each student.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="closeScoresBtn" type="button">Close</button>
+            </div>
+            <div class="card-body">
+              <div id="examScoresAlert" class="alert" role="alert"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>ID</th>
+                      <th>Score</th>
+                      <th>Max Score</th>
+                      <th>Percent</th>
+                    </tr>
+                  </thead>
+                  <tbody id="examScoresBody"></tbody>
+                </table>
+                <div class="empty-state" id="examScoresEmpty" style="display:none;">
+                  <strong>No students in this class</strong>
+                  <p>Add students to the class to record scores.</p>
+                </div>
+              </div>
+              <div class="form-actions" id="examScoresActions" style="display:none;">
+                <button class="btn btn-primary" id="saveScoresBtn" type="button">Save Scores</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Exam Modal -->
+    <div class="modal-overlay" id="examModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="examModalTitle">Add Exam</h3>
+          <button class="modal-close" id="examModalClose" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="examFormAlert" class="alert" role="alert"></div>
+          <form id="examForm" novalidate>
+            <input type="hidden" id="examId" />
+            <div class="form-group">
+              <label for="examName">Exam Name *</label>
+              <input type="text" id="examName" required placeholder="e.g. Midterm Exam" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="examSubject">Subject</label>
+                <input type="text" id="examSubject" placeholder="e.g. Mathematics" />
+              </div>
+              <div class="form-group">
+                <label for="examDate">Date</label>
+                <input type="date" id="examDate" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="examClass">Class *</label>
+              <select id="examClass" required>
+                <option value="">Select a class</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="examModalCancel" type="button">Cancel</button>
+          <button class="btn btn-primary" id="examSaveBtn" type="submit" form="examForm">Save Exam</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Confirm action</h3>
+          <button class="modal-close" id="confirmNo" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirmMessage">Are you sure?</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="confirmCancel" type="button">Cancel</button>
+          <button class="btn btn-danger" id="confirmYes" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/exam.js"></script>
+  </body>
+</html>

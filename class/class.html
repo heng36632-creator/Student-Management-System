@@ -1,0 +1,149 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classes - Student Management System</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-layout" id="classesPage">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">S</div>
+          <div class="brand-name">Student MS<span>Management System</span></div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Main</div>
+          <a class="nav-link" data-page="dashboard" href="../dashboard.html"><span class="nav-icon">&#9632;</span><span>Dashboard</span></a>
+          <a class="nav-link" data-page="students" href="../students/list.html"><span class="nav-icon">&#9679;</span><span>Students</span></a>
+          <a class="nav-link" data-page="teachers" href="../teacher/teacher.html"><span class="nav-icon">&#9670;</span><span>Teachers</span></a>
+          <a class="nav-link" data-page="classes" href="class.html"><span class="nav-icon">&#9633;</span><span>Classes</span></a>
+          <div class="nav-section-label">Records</div>
+          <a class="nav-link" data-page="attendance" href="../attendance/attendance.html"><span class="nav-icon">&#10003;</span><span>Attendance</span></a>
+          <a class="nav-link" data-page="exams" href="../exam/exam.html"><span class="nav-icon">&#9998;</span><span>Exams</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="avatar" id="currentUserAvatar">A</div>
+            <div class="user-info">
+              <div class="user-name" id="currentUserName">Admin User</div>
+              <div class="user-role" id="currentUserRole">Administrator</div>
+            </div>
+          </div>
+          <button class="logout-link" id="logoutBtn" type="button"><span class="nav-icon">&#10140;</span><span>Log out</span></button>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open menu">&#9776;</button>
+            <div>
+              <h1 class="page-title">Classes</h1>
+              <p class="page-breadcrumb">Manage classes and assignments</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-primary" id="addClassBtn" type="button">+ Add Class</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>All Classes</h2>
+                <p class="muted" style="font-size:0.85rem; margin-top:4px;"><span id="classCount">0</span> classes total</p>
+              </div>
+              <div class="filters-bar">
+                <input type="text" id="classSearch" class="search-input" placeholder="Search by class name..." />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Grade</th>
+                    <th>Adviser / Teacher</th>
+                    <th>Room</th>
+                    <th>Students</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="classesTableBody"></tbody>
+              </table>
+              <div class="empty-state" id="classesEmpty" style="display:none;">
+                <div class="empty-icon">&#9633;</div>
+                <strong>No classes found</strong>
+                <p>Add a class to organize your students.</p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="classModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="classModalTitle">Add Class</h3>
+          <button class="modal-close" id="classModalClose" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="classFormAlert" class="alert" role="alert"></div>
+          <form id="classForm" novalidate>
+            <input type="hidden" id="classId" />
+            <div class="form-group">
+              <label for="className">Class Name *</label>
+              <input type="text" id="className" required placeholder="e.g. Grade 10 - A" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="classGrade">Grade Level</label>
+                <input type="text" id="classGrade" placeholder="e.g. 10" />
+              </div>
+              <div class="form-group">
+                <label for="classRoom">Room</label>
+                <input type="text" id="classRoom" placeholder="e.g. Room 101" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="classTeacher">Adviser / Teacher</label>
+              <select id="classTeacher">
+                <option value="">Unassigned</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="classModalCancel" type="button">Cancel</button>
+          <button class="btn btn-primary" id="classSaveBtn" type="submit" form="classForm">Save Class</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Confirm action</h3>
+          <button class="modal-close" id="confirmNo" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirmMessage">Are you sure?</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="confirmCancel" type="button">Cancel</button>
+          <button class="btn btn-danger" id="confirmYes" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/class.js"></script>
+  </body>
+</html>

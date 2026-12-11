@@ -1,0 +1,138 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance - Student Management System</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-layout" id="attendancePage">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">S</div>
+          <div class="brand-name">Student MS<span>Management System</span></div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Main</div>
+          <a class="nav-link" data-page="dashboard" href="../dashboard.html"><span class="nav-icon">&#9632;</span><span>Dashboard</span></a>
+          <a class="nav-link" data-page="students" href="../students/list.html"><span class="nav-icon">&#9679;</span><span>Students</span></a>
+          <a class="nav-link" data-page="teachers" href="../teacher/teacher.html"><span class="nav-icon">&#9670;</span><span>Teachers</span></a>
+          <a class="nav-link" data-page="classes" href="../class/class.html"><span class="nav-icon">&#9633;</span><span>Classes</span></a>
+          <div class="nav-section-label">Records</div>
+          <a class="nav-link" data-page="attendance" href="attendance.html"><span class="nav-icon">&#10003;</span><span>Attendance</span></a>
+          <a class="nav-link" data-page="exams" href="../exam/exam.html"><span class="nav-icon">&#9998;</span><span>Exams</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="avatar" id="currentUserAvatar">A</div>
+            <div class="user-info">
+              <div class="user-name" id="currentUserName">Admin User</div>
+              <div class="user-role" id="currentUserRole">Administrator</div>
+            </div>
+          </div>
+          <button class="logout-link" id="logoutBtn" type="button"><span class="nav-icon">&#10140;</span><span>Log out</span></button>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open menu">&#9776;</button>
+            <div>
+              <h1 class="page-title">Attendance</h1>
+              <p class="page-breadcrumb">Record and review daily attendance</p>
+            </div>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div class="card mb-24">
+            <div class="card-header">
+              <div>
+                <h2>Take Attendance</h2>
+                <p class="muted" style="font-size:0.85rem; margin-top:4px;">Select a class and date, then mark each student.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="attendanceAlert" class="alert" role="alert" aria-live="polite"></div>
+              <div class="filters-bar" style="margin-bottom: 20px;">
+                <div class="form-group" style="margin:0; min-width:220px;">
+                  <label for="attendanceClass">Class *</label>
+                  <select id="attendanceClass">
+                    <option value="">Select a class</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0; min-width:200px;">
+                  <label for="attendanceDate">Date *</label>
+                  <input type="date" id="attendanceDate" />
+                </div>
+                <div class="form-group" style="margin:0; align-self:flex-end;">
+                  <label>&nbsp;</label>
+                  <button class="btn btn-secondary" id="loadAttendanceBtn" type="button">Load Students</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>ID</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendanceTableBody"></tbody>
+                </table>
+                <div class="empty-state" id="attendanceEmpty">
+                  <div class="empty-icon">&#10003;</div>
+                  <strong>Select a class to take attendance</strong>
+                  <p>Choose a class and date, then click "Load Students".</p>
+                </div>
+              </div>
+
+              <div class="form-actions" id="attendanceActions" style="display:none;">
+                <button class="btn btn-primary" id="saveAttendanceBtn" type="button">Save Attendance</button>
+                <button class="btn btn-secondary" id="markAllPresentBtn" type="button">Mark All Present</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Attendance Records</h2>
+                <p class="muted" style="font-size:0.85rem; margin-top:4px;">Recent attendance entries saved in the system.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Class</th>
+                    <th>Present</th>
+                    <th>Late</th>
+                    <th>Absent</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceHistoryBody"></tbody>
+              </table>
+              <div class="empty-state" id="attendanceHistoryEmpty" style="display:none;">
+                <strong>No attendance records yet</strong>
+                <p>Saved attendance will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/attendance.js"></script>
+  </body>
+</html>
